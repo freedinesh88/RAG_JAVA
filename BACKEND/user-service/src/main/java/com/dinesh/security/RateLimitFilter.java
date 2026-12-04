@@ -36,6 +36,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
 	private final ConcurrentHashMap<String, Bucket> buket = new ConcurrentHashMap<>();
 	private final AntPathMatcher pathMatcher = new AntPathMatcher();
 	private final static String API_PREFIX = "/api/v1";
+	private final JwtService jwtService;
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -97,7 +98,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
 	private String resolveKey(HttpServletRequest request) {
 		String header = request.getHeader("Authorization");
 
-		if (header == null && header.startsWith("Bearer ")) {
+		if (header != null && header.startsWith("Bearer ")) {
 			Optional<AuthPrincipal> principal = jwtService.parse(header.substring(7));
 			if (principal.isPresent()) {
 				return "user:" + principal.get().userId();
@@ -108,7 +109,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
 	private String clientIp(HttpServletRequest request) {
 		String forwarded = request.getHeader("x-forwarded-for");
-		if (forwarded != null || forwarded.isEmpty()) {
+		if (forwarded != null && forwarded.isEmpty()) {
 			return forwarded.split(",")[0].trim();
 		}
 		return request.getRemoteAddr();

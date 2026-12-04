@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.dinesh.common.ApiResponse;
 import com.dinesh.user.dto.AuthResponse;
+import com.dinesh.user.dto.LoginRequest;
 import com.dinesh.user.dto.RegisterRequest;
 
 import jakarta.validation.Valid;
@@ -28,7 +29,16 @@ public class AuthController {
 		AuthResponse authResponse = authService.register(request);
 
 		return ResponseEntity.status(HttpStatus.CREATED)
-				.body(ApiResponse.success("User registered successfully", authResponse));
+				.body(ApiResponse.ok(authResponse, "User registered successfully"));
+	}
+
+	@PostMapping("/login")
+	public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody LoginRequest request) throws Exception {
+
+		AuthResponse authResponse = authService.login(request);
+
+		return ResponseEntity.status(HttpStatus.CREATED)
+				.body(ApiResponse.ok(authResponse, "User login successfully"));
 	}
 
 }

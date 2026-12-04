@@ -12,20 +12,36 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Configuration
 public class CorsConfig {
 
-	@Value("${app.cors.allowed-origins}")
+	@Value("${app.cors.allowed-origins:http://localhost:5173}")
 	private List<String> allowedOrigins;
 
-	@Bean
-	public CorsConfigurationSource corsConfigurationSource() {
-		CorsConfiguration config = new CorsConfiguration();
-		config.setAllowedOrigins(allowedOrigins);
-		config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE"));
-		config.setExposedHeaders(List.of("Authorization", "Content-Type"));
-		config.setAllowCredentials(true);
-		config.setMaxAge(3600L);
-		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-		source.registerCorsConfiguration("/api/**", config);
-		return source;
-	}
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
 
+        CorsConfiguration config = new CorsConfiguration();
+
+        config.setAllowedOrigins(allowedOrigins);
+
+        config.setAllowedMethods(List.of(
+            "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
+        ));
+
+        config.setAllowedHeaders(List.of(
+            "Authorization", "Content-Type", "Accept"
+        ));
+
+        config.setExposedHeaders(List.of(
+            "Authorization", "Content-Type"
+        ));
+
+        config.setAllowCredentials(true);
+        config.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/api/**", config);
+
+        return source;
+    }
 }
