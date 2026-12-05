@@ -25,3 +25,12 @@ app:
   cors:
     allowed-origins:
       - "http://localhost:5173"
+
+  storage:
+    endpoint: https://s3.us-east-005.backblazeb2.com
+    region: us-east-005
+    bucket-name: dinesh-RAG-ai
+    key-prefix: dinesh-rag
+    key-id: 005b0bee30591ca0000000001
+    application-key: K005tiFtjIDLgixhZm4WwDCbwZxJG/I
+    path-style-access: true
