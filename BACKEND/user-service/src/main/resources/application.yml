@@ -18,9 +18,6 @@ spring:
         jdbc:
           time_zone: UTC
 
-server:
-  port: 5000
-
 app:
   cors:
     allowed-origins:
@@ -34,3 +31,13 @@ app:
     key-id: 005b0bee30591ca0000000001
     application-key: K005tiFtjIDLgixhZm4WwDCbwZxJG/I
     path-style-access: true
+
+  limits:
+    max-file-bytes: 26214400 #25 MB
+    workspace-bytes: 524288000 #500 MB
+    max-pdf-pages: 800
+
+
+server:
+  port: 5000
+

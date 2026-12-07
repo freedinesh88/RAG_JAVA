@@ -40,25 +40,45 @@ public class Document extends SoftDeletableEntity {
 
 	@Column(nullable = false)
 	private long sizeBytes;
-	
+
 	@Column(nullable = false)
 	private String checksumSha256;
-	
+
 	@Column(nullable = false)
 	private String storageBucket;
-	
+
 	@Column(nullable = false)
 	private String storageKey;
-	
+
 	private String extractedKey;
-	
+
 	@Column(nullable = false)
 	@Enumerated(EnumType.STRING)
 	private DocumentStatus status;
-	
+
 	private Integer pageCount;
-	
+
 	private Integer charCount;
-	
+
 	private String errorCode;
+
+	private String errorMessage;
+
+	public static Document create(Workspace workspace, UUID uploadedBy, String displayName, String description,
+			String originalFilename, SourceType sourceType, String mimeType, long sizeBytes, String checksumSha256,
+			String storageBucket, String storageKey) {
+		Document document = new Document();
+		document.setWorkspace(workspace);
+		document.setUploadedBy(uploadedBy);
+		document.setDisplayName(displayName);
+		document.setOriginalFilename(originalFilename);
+		document.setSourceType(sourceType);
+		document.setMimetype(mimeType);
+		document.setSizeBytes(sizeBytes);
+		document.setChecksumSha256(checksumSha256);
+		document.setStorageBucket(storageBucket);
+		document.setStorageKey(storageKey);
+		return document;
+
+	}
 }
