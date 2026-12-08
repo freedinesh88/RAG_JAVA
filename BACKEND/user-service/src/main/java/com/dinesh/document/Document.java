@@ -64,9 +64,9 @@ public class Document extends SoftDeletableEntity {
 
 	private String errorMessage;
 
-	public static Document create(Workspace workspace, UUID uploadedBy, String displayName, String description,
-			String originalFilename, SourceType sourceType, String mimeType, long sizeBytes, String checksumSha256,
-			String storageBucket, String storageKey) {
+	public static Document create(Workspace workspace, UUID uploadedBy, String displayName, String originalFilename,
+			SourceType sourceType, String mimeType, long sizeBytes, String checksumSha256, String storageBucket,
+			String storageKey) {
 		Document document = new Document();
 		document.setWorkspace(workspace);
 		document.setUploadedBy(uploadedBy);
@@ -79,6 +79,11 @@ public class Document extends SoftDeletableEntity {
 		document.setStorageBucket(storageBucket);
 		document.setStorageKey(storageKey);
 		return document;
+	}
 
+	public void markFailed(String code, String message) {
+		this.status = DocumentStatus.FAILED;
+		this.errorCode = code;
+		this.errorMessage = message;
 	}
 }

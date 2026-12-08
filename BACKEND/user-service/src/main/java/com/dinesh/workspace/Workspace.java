@@ -40,5 +40,4 @@ public class Workspace extends SoftDeletableEntity {
 		ws.setName(name);
 		return ws;
 	}
-
 }
