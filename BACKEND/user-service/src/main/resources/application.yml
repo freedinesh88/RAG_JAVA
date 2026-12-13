@@ -6,7 +6,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5442/ai_research
     username: ai_research
-    password: ai_research
+    password: ${DB_PASSWORD:ai_research}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -18,6 +18,22 @@ spring:
         jdbc:
           time_zone: UTC
 
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+    chat:
+      options:
+        model: gpt-4o-mini
+        temperature: 0.1
+    embedding:
+      model: text-embedding-3-small
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1536
+        index-type: hnsw
+        distance-type: cosine-distance
+
 app:
   cors:
     allowed-origins:
@@ -28,16 +44,14 @@ app:
     region: us-east-005
     bucket-name: dinesh-RAG-ai
     key-prefix: dinesh-rag
-    key-id: 005b0bee30591ca0000000001
-    application-key: K005tiFtjIDLgixhZm4WwDCbwZxJG/I
+    key-id: ${B2_KEY_ID}
+    application-key: ${B2_APPLICATION_KEY}
     path-style-access: true
 
   limits:
-    max-file-bytes: 26214400 #25 MB
-    workspace-bytes: 524288000 #500 MB
+    max-file-bytes: 26214400
+    workspace-bytes: 524288000
     max-pdf-pages: 800
-
 
 server:
   port: 5000
-
